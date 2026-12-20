@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doa Aí — doações entre vizinhos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="marca-icone" aria-hidden="true">🤝</span>
+      <div>
+        <h1>Doa Aí</h1>
+        <p>O que sobra na sua casa falta na casa do vizinho.</p>
+      </div>
+    </div>
+    <button id="btn-nova" class="btn btn-destaque">+ Quero doar</button>
+  </header>
+
+  <section class="painel" id="painel" aria-label="Impacto da comunidade">
+    <!-- preenchido por /estatisticas -->
+  </section>
+
+  <main class="layout">
+    <aside class="lateral">
+      <h2>Categorias</h2>
+      <ul id="lista-categorias" class="categorias"></ul>
+    </aside>
+
+    <section class="conteudo">
+      <form id="form-filtros" class="filtros" autocomplete="off">
+        <input type="search" id="filtro-termo" placeholder="Buscar: cesta, berço, livro…">
+        <input type="text" id="filtro-bairro" placeholder="Bairro">
+        <div class="abas" role="tablist">
+          <button type="button" class="aba ativa" data-status="">Todas</button>
+          <button type="button" class="aba" data-status="disponivel">Disponíveis</button>
+          <button type="button" class="aba" data-status="reservada">Reservadas</button>
+          <button type="button" class="aba" data-status="entregue">Entregues</button>
+        </div>
+      </form>
+      <p id="resumo" class="resumo"></p>
+      <div id="grade" class="grade"></div>
+    </section>
+  </main>
+
+  <!-- Gaveta de nova doação -->
+  <div id="gaveta-nova" class="gaveta" hidden>
+    <div class="gaveta-fundo" data-fechar></div>
+    <form id="form-doacao" class="gaveta-painel">
+      <header><h2>Nova doação</h2><button type="button" class="fechar" data-fechar aria-label="Fechar">×</button></header>
+      <label>O que você vai doar?<input name="titulo" required minlength="3" maxlength="80"></label>
+      <label>Detalhes<textarea name="descricao" rows="3" maxlength="400" placeholder="Estado, tamanho, validade…"></textarea></label>
+      <div class="linha">
+        <label>Categoria<select name="categoria_id" id="select-categoria" required></select></label>
+        <label>Quantidade<input name="quantidade" type="number" min="1" max="999" value="1" required></label>
+      </div>
+      <div class="linha">
+        <label>Seu nome<input name="doador" required minlength="2" maxlength="60"></label>
+        <label>Bairro<input name="bairro" required minlength="2" maxlength="60"></label>
+      </div>
+      <label>Contato (telefone ou e‑mail)<input name="contato" required minlength="5" maxlength="60"></label>
+      <label>Disponível até (opcional)<input name="disponivel_ate" type="date" id="input-data"></label>
+      <button class="btn btn-destaque" type="submit">Publicar doação</button>
+    </form>
+  </div>
+
+  <!-- Detalhe da doação -->
+  <div id="modal-detalhe" class="modal" hidden>
+    <div class="gaveta-fundo" data-fechar></div>
+    <article class="modal-caixa" id="detalhe-conteudo"></article>
+  </div>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
